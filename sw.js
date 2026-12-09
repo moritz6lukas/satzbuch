@@ -1,11 +1,11 @@
 // Satzbuch Service Worker: hält die App auf dem Gerät, damit sie ohne Internet startet.
 // Startet immer sofort aus dem Speicher und holt Updates im Hintergrund (beim nächsten Öffnen aktiv).
-const CACHE = 'satzbuch-v1';
+const CACHE = 'satzbuch-v4';
 const CORE = ['./', './index.html', './logo.png', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 const FONTS = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
